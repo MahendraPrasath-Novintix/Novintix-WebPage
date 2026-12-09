@@ -10,8 +10,6 @@ import { pheenixState } from "@/lib/pheenixState";
 
 gsap.registerPlugin(ScrollTrigger);
 
-let introPlayed = false;
-
 /**
  * Wires every scroll/motion effect. Elements opt in with data-attributes, so the
  * markup stays server-rendered and readable without JS. Re-runs on every route change.
@@ -26,7 +24,6 @@ export function Motion() {
     const reduce = !force && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const MOTION = force ? "all" : "(prefers-reduced-motion: no-preference)";
     const DESKTOP = force ? "(min-width: 1024px)" : "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
-    const preloader = document.querySelector<HTMLElement>("[data-preloader]");
 
     // ---------- smooth scroll ----------
     let lenis: Lenis | null = null;
@@ -43,34 +40,12 @@ export function Motion() {
       const mm = gsap.matchMedia();
 
       mm.add(MOTION, () => {
-        // ---------- preloader (first load only) → hero intro ----------
-        const counter = document.querySelector<HTMLElement>("[data-counter]");
+        // ---------- hero intro ----------
         const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
         gsap.set("[data-hero-line]", { yPercent: 115 });
         gsap.set("[data-hero-fade]", { autoAlpha: 0, y: 24 });
-        gsap.set("[data-hero-frame]", { clipPath: "inset(18% 22% 18% 22% round 24px)" });
-        gsap.set("[data-hero-img]", { scale: 1.35 });
-
-        if (preloader && counter && !introPlayed) {
-          const n = { v: 0 };
-          intro
-            .to(n, {
-              v: 100,
-              duration: 1.4,
-              ease: "power2.inOut",
-              onUpdate: () => (counter.textContent = String(Math.round(n.v)).padStart(3, "0")),
-            })
-            .to("[data-preloader-bar]", { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, 0)
-            .to(preloader, { yPercent: -100, duration: 1.1, ease: "expo.inOut" })
-            .set(preloader, { display: "none" });
-        } else if (preloader) {
-          gsap.set(preloader, { display: "none" });
-        }
-        introPlayed = true;
         intro
-          .to("[data-hero-frame]", { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.8, ease: "expo.inOut" }, "-=0.9")
-          .to("[data-hero-img]", { scale: 1.08, duration: 2.4 }, "<")
-          .to("[data-hero-line]", { yPercent: 0, duration: 1.4, stagger: 0.12 }, "-=1.5")
+          .to("[data-hero-line]", { yPercent: 0, duration: 1.4, stagger: 0.12 })
           .to("[data-hero-fade]", { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08 }, "-=0.9");
 
         // hero exits: type drifts up, photo darkens
@@ -224,7 +199,6 @@ export function Motion() {
       }
     });
 
-    if (reduce && preloader) preloader.style.display = "none";
 
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);

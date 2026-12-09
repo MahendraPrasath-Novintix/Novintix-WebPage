@@ -4,7 +4,6 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Preloader from "@/components/Preloader";
 import PageShell from "@/components/PageShell";
 import { Motion } from "@/components/Motion";
 import { Interactions } from "@/components/Interactions";
@@ -29,7 +28,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Motion />
         <Interactions />
-        <Preloader />
         <Header />
         <main><PageShell>{children}</PageShell></main>
         <Footer />
