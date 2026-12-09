@@ -20,6 +20,7 @@ const mono = JetBrains_Mono({ variable: "--font-mono-jb", subsets: ["latin"] });
 export const metadata: Metadata = {
   title: { default: "NovintiX", template: "%s · NovintiX" },
   description: "Accelerate Transformation To Shape Your Future.",
+  icons: { icon: "/assets/favicon.ico", shortcut: "/assets/favicon.ico", apple: "/assets/favicon.ico" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

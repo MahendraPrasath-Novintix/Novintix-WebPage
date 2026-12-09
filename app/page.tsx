@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Industries from "@/components/Industries";
 import { PheenixSection } from "@/components/PheenixSection";
+import OwnBuildRun from "@/components/OwnBuildRun";
 import FinalCta from "@/components/FinalCta";
 
 export default function Home() {
@@ -45,6 +46,8 @@ export default function Home() {
       </section>
 
       <Industries />
+
+      <OwnBuildRun />
 
       <PheenixSection />
 
