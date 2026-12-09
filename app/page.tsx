@@ -13,7 +13,12 @@ export default function Home() {
         media
         lines={[
           <>Engineering</>,
-          <span key="i" className="amber">Intelligence</span>,
+          <span key="i" className="amber">
+            <span className="sr-only">Intelligence</span>
+            <span aria-hidden>
+              Intell<span className="dotless">&#305;<svg viewBox="0 0 24 24" className="spark"><path d="M12 0c.6 7 5 11.400 12 12-7 .6-11.400 5-12 12-.6-7-5-11.400-12-12 7-.6 11.400-5 12-12Z" /></svg></span>gence
+            </span>
+          </span>,
           <>Partner</>,
         ]}
         text="NovintiX brings engineering, digital and AI together for regulated industries. We own the programme, build the solution and run the operation, so what you plan is what reaches production."

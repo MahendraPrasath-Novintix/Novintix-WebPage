@@ -645,3 +645,11 @@ img.ind-media { opacity: .9; }
   .in-nums { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) { .in-nums { grid-template-columns: 1fr; } .in-filters input { min-width: 0; width: 100%; } }
+/* dotless i with a sparkle for its dot (home hero) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.dotless { position: relative; display: inline-block; }
+.dotless .spark { position: absolute; left: 50%; top: -.02em; width: .3em; height: .3em; transform: translateX(-50%); fill: #f5a302; }
+.hero h1 .mask { padding-top: .18em; margin-top: -.18em; }
+/* give the headline lines a little air so the sparkle clears the descender above */
+.hero h1 { line-height: 1.1; }
+.dotless .spark { width: .26em; height: .26em; top: .02em; }
