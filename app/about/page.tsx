@@ -111,8 +111,7 @@ export default function About() {
               <svg viewBox="0 0 48 32" width="48" height="32" fill="none" stroke="#f5a302" strokeWidth="2.5" aria-hidden><path d="M2 16C9 6 17 2 24 2s15 4 22 14c-7 10-15 14-22 14S9 26 2 16Z" /><circle cx="24" cy="16" r="6.5" /></svg>
               <div><p className="label">Where we are headed</p><h3>Vision</h3></div>
             </div>
-            <p className="ab-vm-lead">[Vision statement: one sentence that says where NovintiX is going.]</p>
-            <p className="ab-vm-sub">[Two lines that explain the vision and what it means for clients and for the industries we serve.]</p>
+            <p className="ab-vm-lead">To be the trusted Engineering Intelligence Partner in shaping the future.</p>
             <svg aria-hidden className="ab-vm-hex" viewBox="0 0 160 160" fill="none" stroke="currentColor"><path d="M80 10 140 45v70L80 150 20 115V45Z" /><path d="M80 40 114 60v40L80 120 46 100V60Z" /></svg>
           </article>
           <article data-reveal="1" className="ab-vm-card amber">
@@ -120,8 +119,7 @@ export default function About() {
               <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="#022f46" strokeWidth="2.5" aria-hidden><circle cx="18" cy="22" r="14" /><circle cx="18" cy="22" r="8" /><circle cx="18" cy="22" r="2.5" fill="#022f46" /><path d="M20 20 35 5M28 4h8v8" /></svg>
               <div><p className="label">What we do every day</p><h3>Mission</h3></div>
             </div>
-            <p className="ab-vm-lead">[Mission statement: one sentence that says what NovintiX does, and for whom.]</p>
-            <p className="ab-vm-sub">[Two lines that explain the mission and how the work shows up in programmes.]</p>
+            <p className="ab-vm-lead">To empower our customers and employees with innovative, best-in-class products and solutions.</p>
             <svg aria-hidden className="ab-vm-hex" viewBox="0 0 160 160" fill="none" stroke="currentColor"><path d="M80 10 140 45v70L80 150 20 115V45Z" /><path d="M80 40 114 60v40L80 120 46 100V60Z" /></svg>
           </article>
         </div>

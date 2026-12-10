@@ -5,6 +5,7 @@ import Industries from "@/components/Industries";
 import { PheenixSection } from "@/components/PheenixSection";
 import OwnBuildRun from "@/components/OwnBuildRun";
 import FinalCta from "@/components/FinalCta";
+import LatestNews from "@/components/LatestNews";
 
 export default function Home() {
   return (
@@ -50,6 +51,8 @@ export default function Home() {
       <OwnBuildRun />
 
       <PheenixSection />
+
+      <LatestNews />
 
       <FinalCta />
     </>
